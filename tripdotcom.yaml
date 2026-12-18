@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tripdotcom
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: tripdotcom
+  template:
+    metadata:
+      labels:
+        app: tripdotcom
+    spec:
+      containers:
+      - name: web
+        image: woodiholiday/tripdotcom:latest
+        ports:
+        - containerPort: 8000
